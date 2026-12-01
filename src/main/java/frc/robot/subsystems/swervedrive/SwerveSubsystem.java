@@ -36,9 +36,12 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
 import frc.robot.Constants;
+import frc.robot.lib.mathLib.Profiler;
+import frc.robot.lib.mathLib.TrapezoidProfiler;
 import frc.robot.repulsor.DriveRepulsor;
 import frc.robot.subsystems.swervedrive.Vision.Cameras;
 import frc.robot.util.FieldZones;
@@ -175,6 +178,17 @@ public class SwerveSubsystem extends SubsystemBase implements DriveRepulsor {
   }
 
   private boolean isAimed = false;
+
+  public Command turnDeg(DoubleSupplier degrees) {
+    return Commands.run(() -> {
+
+      Profiler profiler = new TrapezoidProfiler(Constants.MAX_ANGULAR_SPEED, Constants.MAX_ANGULAR_ACCELERATION);
+
+      // profiler.
+
+    });
+    // Commands.run(null, null);
+  }
 
   /** Aim at a target pose while allowing translation control (bang-bang). */
   public Command aimAt(DoubleSupplier translateX, DoubleSupplier translateY, Supplier<Pose2d> target) {
