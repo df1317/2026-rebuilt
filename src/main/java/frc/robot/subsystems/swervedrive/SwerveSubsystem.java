@@ -95,7 +95,7 @@ public class SwerveSubsystem extends SubsystemBase implements DriveRepulsor {
 
 	public SwerveSubsystem(File directory) {
 
-		gyro.setPartyMode(1);
+
 
 		SwerveDriveTelemetry.verbosity = Constants.SwerveTelemetryVerbosity;
 		try {
