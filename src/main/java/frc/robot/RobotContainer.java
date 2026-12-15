@@ -208,16 +208,6 @@ public class RobotContainer {
 			panel.key(4, 2).and(inTeleop).onTrue(climber.climbHangCommand()); // climbHang
 			panel.key(4, 3).and(inTeleop).onTrue(climber.climbReleaseCommand()); // climbRelease
 		}
-
-		// ===== Test Mode Controls (Maypad — see docs for layout) =====
-		// Row 0 — Climber / Intake
-    panel.key(0, 2).onTrue(
-      Commands.runOnce(
-        () -> {
-          robo_choir.play();
-          }, drivebase).andThen(Commands.waitSeconds(1)).andThen(Commands.idle(drivebase)).until(()->!robo_choir.isPlaying()).withTimeout(6.5).finallyDo(
-        () -> robo_choir.stop()).ignoringDisable(true)
-    );
 		if (intake != null) {
 			panel.key(0, 0).onTrue(intake.homeCommand()); // intakeHome
 			panel.key(2, 1).and(inTest).onTrue(intake.zeroIntakeCommand());
